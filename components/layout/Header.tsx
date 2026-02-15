@@ -32,7 +32,7 @@ export function Header() {
                         <img
                             src="/logo-dal-masetto.png"
                             alt="DAL MASETTO Logo"
-                            className={`${scrolled ? 'h-16' : 'h-24'} w-auto object-contain transition-all duration-300 drop-shadow-sm`}
+                            className={`${scrolled ? 'h-20' : 'h-32'} w-auto object-contain transition-all duration-300 drop-shadow-sm`}
                         />
                     </Link>
                 </div>
