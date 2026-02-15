@@ -18,20 +18,27 @@ export function Header() {
     const itemCount = items.reduce((sum, item) => sum + item.quantity, 0);
 
     return (
-        <header className={`sticky top-0 z-50 transition-all duration-300 bg-white/95 backdrop-blur-sm border-b border-gray-100 ${scrolled ? 'py-2 shadow-sm' : 'py-3'}`}>
-            <div className="container mx-auto px-4 flex items-center justify-between">
+        <header className={`sticky top-0 z-50 transition-all duration-300 bg-white/95 backdrop-blur-sm border-b border-gray-100 ${scrolled ? 'py-2 shadow-sm' : 'py-4'}`}>
+            <div className="container mx-auto px-4 grid grid-cols-3 items-center">
 
-                {/* Logo Section */}
-                <Link href="/" className="group flex flex-col items-center">
-                    <img
-                        src="/logo-dal-masetto.png"
-                        alt="DAL MASETTO Logo"
-                        className="h-12 w-auto object-contain"
-                    />
-                </Link>
+                {/* Left: Spacer (Balance for centering) */}
+                <div className="flex justify-start">
+                    {/* Potential Menu Hamburger could go here later */}
+                </div>
 
-                {/* Actions */}
-                <div className="flex items-center gap-4">
+                {/* Center: Large Logo */}
+                <div className="flex justify-center">
+                    <Link href="/" className="group flex flex-col items-center">
+                        <img
+                            src="/logo-dal-masetto.png"
+                            alt="DAL MASETTO Logo"
+                            className={`${scrolled ? 'h-16' : 'h-24'} w-auto object-contain transition-all duration-300 drop-shadow-sm`}
+                        />
+                    </Link>
+                </div>
+
+                {/* Right: Actions (Cart) */}
+                <div className="flex justify-end items-center gap-4">
                     <Link href="/cart" className="relative p-2 text-[#1A1A1A] hover:text-[#C62828] transition-colors flex items-center justify-center">
                         <ShoppingBag size={24} strokeWidth={1.5} />
                         {itemCount > 0 && (
@@ -41,7 +48,6 @@ export function Header() {
                         )}
                     </Link>
                 </div>
-
             </div>
         </header>
     );
